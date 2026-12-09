@@ -936,7 +936,7 @@ app.use((error, req, res, next) => {
     return fail(res, "Frontend origin is not allowed.", 403);
   }
 
-  return fail(res, "Internal server error.", 500);
+  return fail(res, `Internal server error: ${error.message}`, 500);
 });
 
 // ------------------------------------
