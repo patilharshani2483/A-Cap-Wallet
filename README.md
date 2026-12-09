@@ -57,6 +57,21 @@ This code is a prototype, not approval to issue a regulated stored-value wallet.
 
 `vercel.json` configures the Vite build output and SPA fallback. It does not host the Express API.
 
+## Deploy frontend and Express API together on Vercel
+
+1. Push this project to GitHub.
+2. Import the repository into Vercel.
+3. Add these Vercel environment variables:
+   - `JWT_SECRET`: a unique long random value
+   - `NODE_ENV=production`
+   - `CLIENT_ORIGIN=https://your-project.vercel.app`
+   - `RAZORPAY_KEY_ID` and `RAZORPAY_KEY_SECRET` for TEST checkout
+4. Keep `VITE_API_URL` empty so the frontend uses the same deployment's `/api` routes.
+5. Deploy the project.
+6. Check `https://your-project.vercel.app/api/health`.
+
+The included JSON-file store is only suitable for a live demo. Vercel serverless functions have ephemeral storage, so registrations and transactions can disappear on a cold start or deployment. For a real persistent wallet, replace `server/store.js` with PostgreSQL, Turso, MongoDB, or another external database before launch.
+
 ## Deploy API to Render
 
 1. Create a Render **Web Service** from the same Git repository, using the repository root.

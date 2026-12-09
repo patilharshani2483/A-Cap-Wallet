@@ -38,7 +38,7 @@ import "./styles.css";
 
 const API = (
   import.meta.env.VITE_API_URL ||
-  "http://localhost:5000/api"
+  (import.meta.env.DEV ? "http://localhost:5000/api" : "/api")
 ).replace(/\/$/, "");
 
 const money = (value) =>
