@@ -325,7 +325,7 @@ app.post("/api/auth/register", async (req, res) => {
     });
   } catch (error) {
     console.error("Registration error:", error);
-    return fail(res, "Registration failed. Please try again.", 500);
+    return fail(res, `Registration failed: ${error.message}`, 500);
   }
 });
 
