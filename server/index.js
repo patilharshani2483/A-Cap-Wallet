@@ -62,7 +62,19 @@ app.use(
   })
 );
 
-app.use(express.json({ limit: "20kb" }));
+const jsonParser = express.json({ limit: "20kb" });
+
+app.use((req, res, next) => {
+  if (
+    req.body &&
+    typeof req.body === "object" &&
+    !Buffer.isBuffer(req.body)
+  ) {
+    return next();
+  }
+
+  return jsonParser(req, res, next);
+});
 
 // ------------------------------------
 // COMMON HELPERS
@@ -325,7 +337,7 @@ app.post("/api/auth/register", async (req, res) => {
     });
   } catch (error) {
     console.error("Registration error:", error);
-    return fail(res, `Registration failed: ${error.message}`, 500);
+    return fail(res, "Registration failed. Please try again.", 500);
   }
 });
 
@@ -936,7 +948,7 @@ app.use((error, req, res, next) => {
     return fail(res, "Frontend origin is not allowed.", 403);
   }
 
-  return fail(res, `Internal server error: ${error.message}`, 500);
+  return fail(res, "Internal server error.", 500);
 });
 
 // ------------------------------------
