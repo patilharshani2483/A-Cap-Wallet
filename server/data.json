@@ -5,8 +5,8 @@
       "name": "admin",
       "email": "admin@gmail.com",
       "passwordHash": "$2a$12$4N94DixSBqLJiib45lx49eG0WgaXseA3XzQ3.xRo.EE1SDJnC2qXi",
-      "balance": 5028,
-      "tokenVersion": 1,
+      "balance": 14524,
+      "tokenVersion": 3,
       "createdAt": "2026-12-08T14:28:00.049Z"
     },
     {
@@ -14,7 +14,7 @@
       "name": "Harshani",
       "email": "hp@gmail.com",
       "passwordHash": "$2a$12$bJo9FlbZ8SFImKETYhaw2eTlJatLoc2sSGmET7NrTkm69vG4Z3dn.",
-      "balance": 9472,
+      "balance": 9476,
       "tokenVersion": 1,
       "createdAt": "2026-12-08T14:29:13.420Z"
     }
@@ -79,6 +79,54 @@
       "userId": "usr_6f5ee1e00d63e00f",
       "reference": "USE-1796740207195-0D820F",
       "requestId": "f37b723a-66e8-4fb2-b1f1-e05464a62289"
+    },
+    {
+      "id": "tx_7146b0afbc245eb7",
+      "userId": "usr_4f6843b54a30196c",
+      "type": "purchase",
+      "amount": 10000,
+      "description": "CAP purchased through Razorpay",
+      "reference": "pay_U9pEEdRzScqXBY",
+      "paymentId": "pay_U9pEEdRzScqXBY",
+      "orderId": "order_U9pDzdGmHbOJls",
+      "paymentMethod": "razorpay",
+      "createdAt": "2026-12-09T05:01:23.375Z"
+    },
+    {
+      "id": "txn_4e7c8fdca26cfbd4",
+      "type": "sent",
+      "amount": 4,
+      "description": "Sent to Harshani",
+      "status": "completed",
+      "createdAt": "2026-12-09T05:01:34.685Z",
+      "userId": "usr_4f6843b54a30196c",
+      "counterparty": "Harshani",
+      "reference": "CAP-1796792494684-196E7B",
+      "requestId": "49105390-68eb-4e07-85d9-868e3a9b2543",
+      "fee": 0
+    },
+    {
+      "id": "txn_5c0ffa27a1bc801c",
+      "type": "received",
+      "amount": 4,
+      "description": "Received from admin",
+      "status": "completed",
+      "createdAt": "2026-12-09T05:01:34.685Z",
+      "userId": "usr_6f5ee1e00d63e00f",
+      "counterparty": "admin",
+      "reference": "CAP-1796792494684-196E7B",
+      "fee": 0
+    },
+    {
+      "id": "txn_3bdb91f6bf5563d4",
+      "type": "usage",
+      "amount": 500,
+      "description": "Amerigam service",
+      "status": "completed",
+      "createdAt": "2026-12-09T05:01:51.089Z",
+      "userId": "usr_4f6843b54a30196c",
+      "reference": "USE-1796792511089-3BAA8D",
+      "requestId": "96f5bd04-cb12-42c7-a2a3-21e5ad0ed005"
     }
   ],
   "pendingPayments": [
@@ -101,6 +149,16 @@
       "createdAt": "2026-12-08T14:29:20.787Z",
       "paymentId": "pay_U9aNRg3zxkMgTB",
       "paidAt": "2026-12-08T14:29:41.954Z"
+    },
+    {
+      "orderId": "order_U9pDzdGmHbOJls",
+      "userId": "usr_4f6843b54a30196c",
+      "rupees": 1000,
+      "capAmount": 10000,
+      "status": "paid",
+      "createdAt": "2026-12-09T05:00:53.271Z",
+      "paymentId": "pay_U9pEEdRzScqXBY",
+      "paidAt": "2026-12-09T05:01:23.375Z"
     }
   ]
 }
